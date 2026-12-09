@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARA – Registro biométrico</title>
+<link rel="icon" href="/img/sara.ico">
+<link rel="stylesheet" href="/css/sara.css">
+<script src="/js/sara.js"></script>
+<style>
+  .miniatura img { transform: scaleX(-1); }
+  .pasos-foto { display: grid; gap: 6px; margin-top: 12px; }
+  .pasos-foto div { display: flex; gap: 10px; align-items: center; font-size: .9em; color: var(--g500); }
+  .pasos-foto div.hecho { color: var(--verde700); }
+  .pasos-foto div.actual { color: var(--g900, #111); font-weight: 700; }
+  .pasos-foto .num { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--g100); font-size: .8em; flex: none; }
+  .pasos-foto div.hecho .num { background: var(--verde); color: #fff; }
+  .pasos-foto div.actual .num { background: var(--naranja); color: #fff; }
+  .contador-fotos { font-size: 2em; font-weight: 800; color: var(--verde700); }
+</style>
+</head>
+<body>
+<div class="banner" style="padding-bottom:22px">
+  <div class="contenedor">
+    <div class="barra-superior">
+      <div id="marca"></div>
+      <div class="fila">
+        <a class="btn vidrio chico" href="/panel"><i data-ico="atras"></i>Volver al panel</a>
+      </div>
+    </div>
+    <h1 id="titulo">Registro biométrico</h1>
+    <div class="subtitulo" id="subtitulo">Toma entre 4 y 6 fotos de tu rostro. SARA las convierte en vectores numéricos para reconocerte en la cámara del comedor.</div>
+  </div>
+</div>
+
+<div class="contenedor">
+  <div class="area">
+    <div class="alerta verde" id="bienvenida" hidden style="margin-bottom:16px">
+      <i data-ico="check"></i>
+      <div><b>¡Tu cuenta fue creada!</b>Último paso: registra tu rostro para poder entrar al comedor.</div>
+    </div>
+
+    <div class="registro">
+      <!-- Cámara -->
+      <div>
+        <div class="visor" id="visor">
+          <video id="video" autoplay playsinline muted></video>
+          <div class="ovalo" id="ovalo"></div>
+          <div class="cuenta" id="cuenta"></div>
+          <div class="flash" id="flash"></div>
+          <div class="mensaje" id="mensaje">Encendiendo la cámara…</div>
+          <div class="sin-camara" id="sinCamara" hidden>
+            <div>
+              <i data-ico="camara" style="width:48px;height:48px"></i>
+              <p style="margin:10px 0 4px;font-weight:700;color:#fff">No se pudo usar la cámara</p>
+              <p id="sinCamaraTexto" style="font-size:.9em"></p>
+              <label class="btn blanco" style="margin-top:14px"><i data-ico="subir"></i>Subir fotos desde el equipo
+                <input type="file" id="archivos" accept="image/*" multiple hidden></label>
+            </div>
+          </div>
+        </div>
+        <div class="miniaturas" id="miniaturas"></div>
+      </div>
+
+      <!-- Panel lateral -->
+      <div>
+        <div class="tarjeta">
+          <div class="indicacion">
+            <span class="icono-caja"><i data-ico="sonrisa"></i></span>
+            <div><span class="sub">Foto <span id="nFoto">1</span> de 6</span><br><b id="indicacion">Mira de frente a la cámara</b></div>
+          </div>
+          <div class="pasos-foto" id="pasosFoto"></div>
+          <div class="fila" style="margin-top:16px">
+            <button class="btn naranja" id="btnTomar"><i data-ico="camara"></i>Tomar foto</button>
+            <button class="btn contorno" id="btnAuto"><i data-ico="reloj"></i>Automático (3 s)</button>
+            <label class="btn contorno chico" title="Subir fotos desde el equipo"><i data-ico="subir"></i>Subir
+              <input type="file" id="archivos2" accept="image/*" multiple hidden></label>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <div class="fila" style="justify-content:space-between">
+            <div><div class="sub">Fotos válidas</div><div class="contador-fotos"><span id="nValidas">0</span> / 4–6</div></div>
+            <i data-ico="rostro" style="width:40px;height:40px;color:var(--verde)"></i>
+          </div>
+          <div class="opcion" style="margin-top:10px">
+            <span style="font-size:.88em">Autorizo a SARA a tratar mis datos biométricos para controlar el ingreso al comedor, según la <b>Ley 1581 de 2012</b>.</span>
+            <label class="interruptor"><input type="checkbox" id="consentimiento"><span></span></label>
+          </div>
+          <button class="btn ancho" id="btnGuardar" disabled style="margin-top:12px"><i data-ico="escudo"></i>Guardar registro biométrico</button>
+          <button class="btn contorno ancho chico" id="btnReiniciar" style="margin-top:8px"><i data-ico="refrescar"></i>Empezar de nuevo</button>
+          <p class="sub" style="margin-top:12px">Consejos: buena luz de frente, sin gafas oscuras ni gorra, solo una persona en la imagen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MIN = 4, MAX = 6;
+const INDICACIONES = [
+  'Mira de frente a la cámara',
+  'Gira levemente la cabeza a tu izquierda',
+  'Gira levemente la cabeza a tu derecha',
+  'Sonríe mirando a la cámara',
+  'Sube un poco la barbilla',
+  'De nuevo de frente, con expresión neutra',
+];
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const usuarioObjetivo = params.get('usuario');
+let fotos = [];          // {datos: dataURL, estado: 'revisando'|'ok'|'mal', problema}
+let flujo = null, ocupado = false;
+
+$('marca').innerHTML = marca(true, 'Registro biométrico');
+if (params.get('nueva')) $('bienvenida').hidden = false;
+ponerIconos();
+
+async function iniciar() {
+  try {
+    const { usuario } = await api('/api/yo');
+    if (usuarioObjetivo && usuarioObjetivo !== usuario.id) {
+      const { cuentas } = await api('/api/admin/cuentas');
+      const c = cuentas.find(x => x.id === usuarioObjetivo);
+      $('titulo').textContent = 'Registro biométrico de ' + (c ? c.nombre : 'usuario');
+      $('subtitulo').textContent = 'Como administrador estás registrando el rostro de otra persona. Ella debe aceptar la autorización de datos.';
+    } else {
+      $('titulo').textContent = `Registro biométrico de ${usuario.nombre.split(' ')[0]}`;
+    }
+  } catch (e) { /* api() redirige si no hay sesión */ }
+  encenderCamara();
+  pintar();
+}
+
+async function encenderCamara() {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    return sinCamara(window.isSecureContext ? 'Este navegador no permite usar la cámara.'
+      : 'El navegador solo permite la cámara en http://localhost o https. Abre SARA en el mismo PC del servidor, o sube fotos.');
+  }
+  try {
+    flujo = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' }, audio: false });
+    $('video').srcObject = flujo;
+    await $('video').play();
+    $('mensaje').textContent = 'Ubica tu cara dentro del óvalo';
+  } catch (e) {
+    sinCamara(e.name === 'NotAllowedError' ? 'Negaste el permiso de la cámara. Actívalo en el candado de la barra de direcciones, o sube fotos.'
+      : 'No se encontró ninguna cámara (' + e.name + '). Puedes subir fotos.');
+  }
+}
+
+function sinCamara(texto) {
+  $('sinCamara').hidden = false;
+  $('sinCamaraTexto').textContent = texto;
+  $('mensaje').hidden = true;
+  $('ovalo').hidden = true;
+  $('btnTomar').disabled = $('btnAuto').disabled = true;
+}
+
+function capturar() {
+  const v = $('video');
+  const c = document.createElement('canvas');
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0);
+  $('flash').classList.add('activo');
+  setTimeout(() => $('flash').classList.remove('activo'), 60);
+  return c.toDataURL('image/jpeg', 0.92);
+}
+
+async function agregar(datos) {
+  if (fotos.length >= MAX) return aviso('info', 'Ya tienes 6 fotos', 'Quita alguna si quieres repetirla.');
+  const f = { datos, estado: 'revisando' };
+  fotos.push(f);
+  pintar();
+  try {
+    const r = await api('/api/biometria/revisar', { foto: datos });
+    f.estado = r.ok ? 'ok' : 'mal';
+    f.problema = r.problema;
+    $('ovalo').classList.toggle('ok', r.ok);
+    $('mensaje').textContent = r.ok ? (fotosValidas() >= MAX ? '¡Listo! Ya puedes guardar.' : '¡Bien! Sigue con la siguiente indicación.') : r.problema;
+  } catch (e) {
+    f.estado = 'mal'; f.problema = e.message;
+  }
+  pintar();
+}
+
+function fotosValidas() { return fotos.filter(f => f.estado === 'ok').length; }
+
+function pintar() {
+  $('nFoto').textContent = Math.min(fotos.length + 1, MAX);
+  $('indicacion').textContent = fotos.length >= MAX ? 'Ya tomaste las 6 fotos' : INDICACIONES[fotos.length];
+  $('pasosFoto').innerHTML = INDICACIONES.map((t, i) =>
+    `<div class="${i < fotos.length ? 'hecho' : i === fotos.length ? 'actual' : ''}"><span class="num">${i + 1}</span>${esc(t)}</div>`).join('');
+  $('miniaturas').innerHTML = Array.from({ length: MAX }, (_, i) => {
+    const f = fotos[i];
+    if (!f) return `<div class="miniatura">${i + 1}</div>`;
+    const ico = f.estado === 'ok' ? icono('check') : f.estado === 'mal' ? icono('x') : '';
+    return `<div class="miniatura ${f.estado}" title="${esc(f.problema || '')}"><img src="${f.datos}" alt="">
+      ${ico ? `<span class="estado">${ico}</span>` : ''}<button data-quitar="${i}">Quitar</button></div>`;
+  }).join('');
+  const validas = fotosValidas();
+  $('nValidas').textContent = validas;
+  const revisando = fotos.some(f => f.estado === 'revisando');
+  $('btnGuardar').disabled = ocupado || revisando || validas < MIN || !$('consentimiento').checked;
+  const lleno = fotos.length >= MAX || ocupado;
+  if (!$('sinCamara').hidden) return;
+  $('btnTomar').disabled = $('btnAuto').disabled = lleno;
+}
+
+$('miniaturas').addEventListener('click', e => {
+  const b = e.target.closest('[data-quitar]');
+  if (!b) return;
+  fotos.splice(Number(b.dataset.quitar), 1);
+  pintar();
+});
+
+$('btnTomar').onclick = () => { if (flujo) agregar(capturar()); };
+
+$('btnAuto').onclick = async () => {
+  if (!flujo || ocupado) return;
+  ocupado = true; pintar();
+  // Toma las fotos que faltan, una cada 3 s, siguiendo las indicaciones.
+  while (fotos.length < MAX) {
+    $('mensaje').textContent = INDICACIONES[fotos.length];
+    for (let s = 3; s > 0; s--) { $('cuenta').textContent = s; await new Promise(r => setTimeout(r, 1000)); }
+    $('cuenta').textContent = '';
+    agregar(capturar());
+    await new Promise(r => setTimeout(r, 400));
+  }
+  ocupado = false; pintar();
+};
+
+function leerArchivos(input) {
+  [...input.files].slice(0, MAX - fotos.length).forEach(file => {
+    const lector = new FileReader();
+    lector.onload = () => agregar(lector.result);
+    lector.readAsDataURL(file);
+  });
+  input.value = '';
+}
+$('archivos').onchange = e => leerArchivos(e.target);
+$('archivos2').onchange = e => leerArchivos(e.target);
+$('consentimiento').onchange = pintar;
+
+$('btnReiniciar').onclick = () => { fotos = []; $('ovalo').classList.remove('ok'); pintar(); };
+
+$('btnGuardar').onclick = async () => {
+  ocupado = true; pintar();
+  $('btnGuardar').innerHTML = icono('reloj') + 'Generando vectores…';
+  try {
+    const cuerpo = { fotos: fotos.filter(f => f.estado === 'ok').map(f => f.datos), consentimiento: true };
+    if (usuarioObjetivo) cuerpo.usuario = usuarioObjetivo;
+    const r = await api('/api/biometria', cuerpo);
+    aviso('exito', 'Rostro registrado', `${r.vectores} vectores guardados. Ya puedes pararte frente a la cámara de la Raspberry.`);
+    if (flujo) flujo.getTracks().forEach(t => t.stop());
+    setTimeout(() => location.href = '/panel', 2200);
+  } catch (e) {
+    aviso('error', 'No se pudo registrar', e.message);
+    ocupado = false;
+    $('btnGuardar').innerHTML = icono('escudo') + 'Guardar registro biométrico';
+    pintar();
+  }
+};
+
+iniciar();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARA – Panel</title>
+<link rel="icon" href="/img/sara.ico">
+<link rel="stylesheet" href="/css/sara.css">
+<script src="/js/sara.js"></script>
+<script src="/js/panel.js" defer></script>
+</head>
+<body>
+<div class="banner" id="banner">
+  <div class="contenedor">
+    <div class="barra-superior">
+      <div id="marca"></div>
+      <div class="fila">
+        <span class="pildora vidrio" id="pModo" hidden><i data-ico="estrella"></i>Modo presentación</span>
+        <span class="pildora vidrio" id="insignia"></span>
+        <button class="btn vidrio chico" id="btnSalir"><i data-ico="salir"></i>Salir</button>
+      </div>
+    </div>
+    <h1 id="saludo">Hola</h1>
+    <div class="subtitulo" id="subtitulo"></div>
+    <nav class="pestanas" id="pestanas"></nav>
+  </div>
+</div>
+<div class="contenedor">
+  <nav class="subpestanas" id="subpestanas" hidden></nav>
+  <div class="area">
+    <div class="alerta naranja" id="alertaBiometria" hidden>
+      <i data-ico="alerta"></i>
+      <div style="flex:1"><b>Aún no has registrado tus datos biométricos</b>Sin este registro no puedes acceder al comedor ni reservar tu almuerzo.</div>
+      <a class="btn naranja chico" href="/registro"><i data-ico="camara"></i>Registrar ahora</a>
+    </div>
+    <div id="vista"></div>
+  </div>
+</div>
+</body>
+</html>

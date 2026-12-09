@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARA – Sistema de Gestión Gastronómica SENA</title>
+<link rel="icon" href="/img/sara.ico">
+<link rel="stylesheet" href="/css/sara.css">
+<script src="/js/sara.js"></script>
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="contenedor">
+    <div id="marca"></div>
+    <nav>
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#perfiles">Perfiles</a>
+      <a href="#ingreso">Ingreso</a>
+      <a href="#sobre">Sobre SARA</a>
+      <span class="ubicacion"><i data-ico="ubicacion"></i>SENA · Yamboró, Pitalito</span>
+    </nav>
+  </div>
+</header>
+
+<!-- ── Héroe ── -->
+<section class="heroe">
+  <div class="contenedor">
+    <div>
+      <span class="pildora vidrio"><i data-ico="checkCirculo"></i>Sistema oficial SENA · Gastronomía</span>
+      <h1>Gestión<br>Gastronómica<br><span class="destacado">Inteligente</span></h1>
+      <p class="lead">Reserva y paga tu almuerzo con Nequi desde la plataforma, y entra al comedor con reconocimiento facial, sin filas ni papeles. Todo el restaurante del SENA en una sola plataforma.</p>
+      <div class="acciones">
+        <a class="btn blanco" href="/login.html"><i data-ico="flecha"></i>Ingresar al sistema</a>
+        <a class="btn fantasma" href="#funcionalidades">Conocer más</a>
+      </div>
+      <div class="datos-heroe">
+        <div><b id="hAforo">110</b><span>Aforo máximo</span></div>
+        <div><b id="hPrecio">$5.000</b><span>Por almuerzo</span></div>
+        <div><b>7–9 a. m.</b><span>Reservas</span></div>
+        <div><b>12–1:30 p. m.</b><span>Almuerzo</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="tarjeta-menu">
+        <div class="fila entre">
+          <div><div class="sub">Hoy en el restaurante</div><h3 style="font-size:1.25em;margin-top:2px">Menú del día</h3></div>
+          <span class="pildora verde" id="estadoAbierto">● Abierto</span>
+        </div>
+        <div class="plato">
+          <div class="icono-caja naranja"><i data-ico="cubiertos"></i></div>
+          <div><b id="menuNombre">Menú aún no publicado</b><div class="sub" id="menuDetalle">El administrador lo publicará pronto</div></div>
+        </div>
+        <div class="datos">
+          <div><span><i data-ico="reloj"></i>Reservas</span><b>7:00–9:00 a. m.</b></div>
+          <div><span><i data-ico="tarjeta"></i>Precio</span><b id="menuPrecio">$5.000</b></div>
+        </div>
+        <div class="fila entre" style="margin-top:14px"><span class="sub fila" style="gap:6px"><i data-ico="personas"></i>Aforo actual</span><b id="aforoTexto">0 / 110</b></div>
+        <div class="barra" style="margin-top:8px"><div id="aforoBarra" style="width:0"></div></div>
+      </div>
+      <div class="verificado">
+        <div class="icono-caja"><i data-ico="rostro"></i></div>
+        <div><b>Ingreso verificado</b><span>Reserva confirmada · puedes seguir</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Funcionalidades ── -->
+<section class="seccion blanca" id="funcionalidades">
+  <div class="contenedor">
+    <div class="titulo-seccion"><h2>Todo el restaurante, <span>en tu bolsillo</span></h2>
+      <p>Herramientas pensadas para aprendices, instructores y el equipo del restaurante.</p></div>
+    <div class="rejilla" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="tarjeta funcion"><div class="icono-caja nequi"><i data-ico="qr"></i></div><h3>Reserva y pago con Nequi</h3><p>Reserva entre las 7:00 y las 9:00 a. m. y paga escaneando el QR de Nequi en pantalla.</p></div>
+      <div class="tarjeta funcion"><div class="icono-caja"><i data-ico="rostro"></i></div><h3>Ingreso con reconocimiento facial</h3><p>Te paras frente a la cámara y el sistema valida tu reserva en segundos. Sin filas ni papeles.</p></div>
+      <div class="tarjeta funcion"><div class="icono-caja naranja"><i data-ico="bolsa"></i></div><h3>Tienda agrícola</h3><p>Productos frescos cultivados por los aprendices del programa.</p></div>
+      <div class="tarjeta funcion"><div class="icono-caja azul"><i data-ico="calendario"></i></div><h3>Menú del día</h3><p>Consulta los platos y sus ingredientes antes de reservar.</p></div>
+      <div class="tarjeta funcion"><div class="icono-caja" style="background:var(--verde700)"><i data-ico="personas"></i></div><h3>Control de aforo</h3><p>El ingreso se controla en tiempo real hasta 110 personas.</p></div>
+      <div class="tarjeta funcion"><div class="icono-caja" style="background:var(--amarillo)"><i data-ico="mensaje"></i></div><h3>Buzón de observaciones</h3><p>Envía tus ideas para mejorar el servicio. El administrador responde.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Ingreso al comedor ── -->
+<section class="seccion gris" id="ingreso">
+  <div class="contenedor rejilla-2" style="align-items:center;gap:50px">
+    <div>
+      <span class="etiqueta-seccion"><i data-ico="rostro"></i>Ingreso al comedor</span>
+      <div class="titulo-seccion" style="text-align:left;margin-bottom:24px"><h2>Tu rostro es tu <span>entrada</span></h2>
+        <p>No necesitas mostrar nada. Registras tu rostro una vez en SARA y al mediodía solo te paras frente a la cámara del comedor.</p></div>
+      <div class="pasos">
+        <div class="paso"><div class="numero">1</div><div><b>Crea tu cuenta y registra tu rostro</b><p>Con 4 a 6 fotos tuyas: SARA las convierte en vectores numéricos y los guarda en la base de datos.</p></div></div>
+        <div class="paso"><div class="numero">2</div><div><b>Párate frente a la cámara</b><p>La cámara de la Raspberry Pi lee tus rasgos faciales y los compara con los registrados.</p></div></div>
+        <div class="paso"><div class="numero">3</div><div><b>Sigue la indicación de la pantalla</b><p>En verde puedes seguir; en rojo te indica por qué no puedes ingresar. Todo queda en el historial.</p></div></div>
+      </div>
+    </div>
+    <div class="pila">
+      <div class="resultado-ejemplo si"><i data-ico="checkCirculo"></i><div><b style="font-size:1.15em">Acceso permitido</b><span>Rostro verificado · puedes seguir</span></div></div>
+      <div class="resultado-ejemplo no"><i data-ico="xCirculo"></i><div><b style="font-size:1.15em">Acceso denegado</b><span>Rostro no registrado</span></div></div>
+      <div class="alerta azul"><i data-ico="info"></i><div><b>La pantalla siempre indica el motivo</b>Y el administrador ve cada intento, con la similitud del rostro, en Gestión → Ingresos.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Perfiles ── -->
+<section class="seccion blanca" id="perfiles">
+  <div class="contenedor">
+    <div class="titulo-seccion"><h2>Un panel para <span>cada rol</span></h2><p>Cada usuario ve solo lo que necesita para su día a día.</p></div>
+    <div class="rejilla" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+      <div class="tarjeta rol-tarjeta"><div class="icono-caja"><i data-ico="libro"></i></div><h3 style="margin-top:16px">Aprendiz</h3><p class="sub">Reserva tu almuerzo y entra con tu rostro.</p>
+        <ul><li><i data-ico="check"></i>Reservar almuerzo</li><li><i data-ico="check"></i>Consultar menú</li><li><i data-ico="check"></i>Registro biométrico</li><li><i data-ico="check"></i>Observaciones</li></ul>
+        <a class="btn ancho" href="/login.html?rol=Aprendiz">Ingresar</a></div>
+      <div class="tarjeta rol-tarjeta"><div class="icono-caja naranja"><i data-ico="maletin"></i></div><h3 style="margin-top:16px">Instructor</h3><p class="sub">Registra tus consumos y revisa tu deuda.</p>
+        <ul><li><i data-ico="check"></i>Registrar consumo</li><li><i data-ico="check"></i>Consultar deuda</li><li><i data-ico="check"></i>Registro biométrico</li><li><i data-ico="check"></i>Observaciones</li></ul>
+        <a class="btn naranja ancho" href="/login.html?rol=Instructor">Ingresar</a></div>
+      <div class="tarjeta rol-tarjeta"><div class="icono-caja" style="background:var(--verde700)"><i data-ico="ajustes"></i></div><h3 style="margin-top:16px">Administrador</h3><p class="sub">Gestiona el servicio y consulta los reportes.</p>
+        <ul><li><i data-ico="check"></i>Historial de ingresos en vivo</li><li><i data-ico="check"></i>Gestión de cuentas y rostros</li><li><i data-ico="check"></i>Reportes y deudas</li><li><i data-ico="check"></i>Conexión con la Raspberry Pi</li></ul>
+        <a class="btn ancho" style="background:var(--verde700)" href="/login.html?rol=Administrador">Ingresar</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Sobre SARA ── -->
+<section class="seccion gris" id="sobre">
+  <div class="contenedor">
+    <div class="tarjeta" style="padding:36px">
+      <span class="etiqueta-seccion"><i data-ico="info"></i>Sobre el sistema</span>
+      <h2 style="font-size:1.8em;font-weight:800">Gestión centralizada del restaurante SENA</h2>
+      <p class="sub" style="margin-top:10px;font-size:1em;max-width:820px">SARA es la plataforma de gestión gastronómica del SENA: reservas, pagos, menú, observaciones, reportes e ingreso al comedor con reconocimiento facial, todo conectado a la misma base de datos.</p>
+      <div class="cifras">
+        <div><b>Diario</b><span>Almuerzos gestionados</span></div>
+        <div><b>110 personas</b><span>Aforo controlado</span></div>
+        <div><b>En tiempo real</b><span>Historial de ingresos</span></div>
+        <div><b>En segundos</b><span>Ingreso facial</span></div>
+      </div>
+    </div>
+    <div class="cta" style="margin-top:40px">
+      <h2>Bienvenido a <span class="sa">SA</span><span class="ra">RA</span></h2>
+      <p>Crea tu cuenta, registra tu rostro y usa todas las funciones del sistema gastronómico SENA.</p>
+      <div class="fila" style="justify-content:center">
+        <a class="btn blanco" href="/login.html"><i data-ico="flecha"></i>Ingresar al sistema</a>
+        <a class="btn vidrio" href="/login.html?modo=crear">Crear cuenta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div id="marcaPie"></div>
+    <span>© 2026 SENA, Servicio Nacional de Aprendizaje. Todos los derechos reservados.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('marca').innerHTML = marca();
+document.getElementById('marcaPie').innerHTML = marca(true, 'Sistema de Gestión Gastronómica del SENA');
+api('/api/publico').then(p => {
+  const precio = pesos(p.precio).replace('$ ', '$');
+  document.getElementById('hPrecio').textContent = precio;
+  document.getElementById('menuPrecio').textContent = precio;
+  document.getElementById('hAforo').textContent = p.aforo_maximo;
+  document.getElementById('aforoTexto').textContent = `${p.aforo_actual} / ${p.aforo_maximo}`;
+  document.getElementById('aforoBarra').style.width = Math.min(100, 100 * p.aforo_actual / p.aforo_maximo) + '%';
+  const est = document.getElementById('estadoAbierto');
+  est.textContent = p.abierto ? '● Abierto' : '● Cerrado';
+  est.className = 'pildora ' + (p.abierto ? 'verde' : 'roja');
+  if (p.menu) {
+    const platos = p.menu.platos.filter(x => x.nombre);
+    const fuerte = platos.find(x => x.tipo === 'Plato fuerte') || platos[0];
+    document.getElementById('menuNombre').textContent = fuerte.nombre;
+    document.getElementById('menuDetalle').textContent = platos.filter(x => x !== fuerte).map(x => x.nombre).join(' · ');
+  }
+}).catch(() => {});
+</script>
+</body>
+</html>

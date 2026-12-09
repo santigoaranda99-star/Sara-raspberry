@@ -1,0 +1,4 @@
+flask
+numpy
+opencv-python<5
+onnxruntime

@@ -1,0 +1,24 @@
+# Entornos y caché de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Registros
+*.log
+
+# Datos personales y biométricos (Ley 1581): NUNCA al repositorio
+sara_web/datos/
+datos_prueba/
+*.npz
+*.db
+*.sqlite
+clave_sesion.txt
+
+# Fotos de prueba de la cámara
+prueba.jpg
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

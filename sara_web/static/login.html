@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SARA – Iniciar sesión</title>
+<link rel="icon" href="/img/sara.ico">
+<link rel="stylesheet" href="/css/sara.css">
+<script src="/js/sara.js"></script>
+</head>
+<body>
+<div class="escenario">
+  <a class="btn vidrio chico volver" href="/"><i data-ico="atras"></i>Volver</a>
+  <div class="contenido">
+    <!-- Lado izquierdo: información y accesos -->
+    <div class="lado-info">
+      <div id="marca"></div>
+      <h1>Sistema gastronómico SENA</h1>
+      <p>Reserva y paga tu almuerzo con Nequi, y entra al comedor con reconocimiento facial.</p>
+      <div class="lista-datos">
+        <div><i data-ico="reloj"></i>Reservas de 7:00 a 9:00 a. m.</div>
+        <div><i data-ico="cubiertos"></i>Almuerzo de 12:00 m. a 1:30 p. m.</div>
+        <div><i data-ico="personas"></i>Aforo máximo de 110 personas</div>
+        <div><i data-ico="dinero"></i><span id="datoPrecio">$ 5.000 por almuerzo</span></div>
+      </div>
+      <div class="acceso-para">ACCESO PARA</div>
+      <div class="tarjeta-acceso" data-rol="Aprendiz"><div class="icono-caja"><i data-ico="libro"></i></div><div><b>Aprendiz</b><span>Estudiante SENA</span></div></div>
+      <div class="tarjeta-acceso" data-rol="Instructor"><div class="icono-caja"><i data-ico="maletin"></i></div><div><b>Instructor</b><span>Personal docente</span></div></div>
+      <div class="tarjeta-acceso" data-rol="Administrador"><div class="icono-caja"><i data-ico="ajustes"></i></div><div><b>Administrador</b><span>Gestión del sistema</span></div></div>
+    </div>
+
+    <!-- Lado derecho: formulario -->
+    <div class="tarjeta-login">
+      <div id="vistaAcceso">
+        <h2 id="titulo">Iniciar sesión</h2>
+        <p class="sub" id="subtitulo">Selecciona tu rol y accede al sistema</p>
+        <div class="segmentos" style="margin-top:18px" id="segModo">
+          <button type="button" data-modo="ingresar" class="activo">Ingresar</button>
+          <button type="button" data-modo="crear">Crear cuenta</button>
+        </div>
+        <p class="sub" style="margin-top:16px">Selecciona tu tipo de usuario para continuar</p>
+        <div class="roles" id="roles">
+          <button type="button" data-rol="Aprendiz" style="--c:var(--verde);--cfondo:var(--verde50)"><i data-ico="libro"></i>Aprendiz</button>
+          <button type="button" data-rol="Instructor" style="--c:var(--naranja);--cfondo:var(--naranja50)"><i data-ico="maletin"></i>Instructor</button>
+          <button type="button" data-rol="Administrador" style="--c:var(--verde600);--cfondo:var(--verde50)"><i data-ico="ajustes"></i>Administrador</button>
+        </div>
+
+        <form id="formulario" autocomplete="on" novalidate>
+          <div id="alertaAdmin" hidden style="margin-top:14px"></div>
+          <div class="campo" data-para="crear"><label>Nombre completo</label>
+            <div class="caja-texto"><i data-ico="usuario"></i><input name="nombre" placeholder="Ej: María Fernanda Ruiz" autocomplete="name"></div></div>
+          <div class="campo" data-para="aprendiz"><label>Número de Ficha</label>
+            <div class="caja-texto"><i data-ico="libro"></i><input name="ficha" inputmode="numeric" placeholder="Ej: 2891234"></div></div>
+          <div class="campo" data-para="aprendiz"><label>Tipo y Número de Documento</label>
+            <div class="fila" style="flex-wrap:nowrap">
+              <div class="segmentos" id="segDoc" style="flex:none"><button type="button" class="activo" data-doc="CC">CC</button><button type="button" data-doc="TI">TI</button></div>
+              <div class="caja-texto" style="flex:1"><i data-ico="documento"></i><input name="documento" inputmode="numeric" placeholder="Número de documento"></div>
+            </div>
+            <div class="ayuda">CC: Cédula de Ciudadanía · TI: Tarjeta de Identidad</div></div>
+          <div class="campo" data-para="otros"><label>Usuario</label>
+            <div class="caja-texto"><i data-ico="usuario"></i><input name="login" placeholder="Ej: instructor01" autocomplete="username"></div>
+            <div class="ayuda" data-para="ingresar">También puedes ingresar con tu correo.</div></div>
+          <div class="campo" data-para="crear"><label>Correo electrónico</label>
+            <div class="caja-texto"><i data-ico="correo"></i><input name="correo" type="email" placeholder="tucorreo@sena.edu.co" autocomplete="email"></div>
+            <div class="ayuda">Se usa para recuperar tu contraseña.</div></div>
+          <div class="campo"><div class="fila entre"><label>Contraseña</label><button type="button" class="enlace" data-para="ingresar" id="lnkOlvide" style="font-size:.85em">¿Olvidaste tu contraseña?</button></div>
+            <div class="caja-texto"><i data-ico="candado"></i><input name="clave" type="password" placeholder="••••••••" autocomplete="current-password"></div></div>
+          <div class="campo" data-para="crear"><label>Confirmar contraseña</label>
+            <div class="caja-texto"><i data-ico="candado"></i><input name="confirmacion" type="password" placeholder="••••••••" autocomplete="new-password"></div>
+            <div class="ayuda">Mínimo 8 caracteres, combinando letras y números.</div></div>
+          <button class="btn ancho" style="margin-top:22px;padding:14px" id="btnEnviar"><i data-ico="flecha"></i><span>Ingresar como Aprendiz</span></button>
+        </form>
+        <div class="alerta verde" style="margin-top:16px;font-size:.85em" data-para="crear"><i data-ico="escudo"></i><div>Cada usuario crea su cuenta con sus datos reales y una contraseña personal. Después registrarás tu rostro con la cámara.</div></div>
+      </div>
+
+      <!-- Recuperar contraseña (PantallaRecuperar) -->
+      <div id="vistaRecuperar" hidden>
+        <button class="enlace fila" style="gap:6px" id="btnVolverLogin"><i data-ico="atras"></i>Volver a iniciar sesión</button>
+        <h2 style="margin-top:14px">Recuperar contraseña</h2>
+        <p class="sub">Escribe el correo de tu cuenta y tu documento (aprendiz) o usuario (instructor / administrador).</p>
+        <form id="formRecuperar" novalidate>
+          <div class="campo"><label>Correo electrónico</label><div class="caja-texto"><i data-ico="correo"></i><input name="correo" type="email"></div></div>
+          <div class="campo"><label>Documento o usuario</label><div class="caja-texto"><i data-ico="documento"></i><input name="identificador"></div></div>
+          <div class="campo"><label>Nueva contraseña</label><div class="caja-texto"><i data-ico="candado"></i><input name="clave" type="password"></div></div>
+          <div class="campo"><label>Confirmar contraseña</label><div class="caja-texto"><i data-ico="candado"></i><input name="confirmacion" type="password"></div></div>
+          <button class="btn ancho" style="margin-top:22px;padding:14px">Cambiar contraseña</button>
+        </form>
+      </div>
+      <div class="pie-login">© 2026 SENA – Servicio Nacional de Aprendizaje</div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('marca').innerHTML = marca(true, 'Sistema gastronómico SENA');
+const parametros = new URLSearchParams(location.search);
+let rol = ['Aprendiz', 'Instructor', 'Administrador'].includes(parametros.get('rol')) ? parametros.get('rol') : 'Aprendiz';
+let modo = parametros.get('modo') === 'crear' ? 'crear' : 'ingresar';
+let tipoDoc = 'CC', hayAdmin = true;
+const f = document.getElementById('formulario');
+
+function actualizar() {
+  document.querySelectorAll('#segModo button').forEach(b => b.classList.toggle('activo', b.dataset.modo === modo));
+  document.querySelectorAll('#roles button').forEach(b => b.classList.toggle('activo', b.dataset.rol === rol));
+  document.querySelectorAll('.tarjeta-acceso').forEach(b => b.classList.toggle('activa', b.dataset.rol === rol));
+  document.getElementById('titulo').textContent = modo === 'crear' ? 'Crear cuenta' : 'Iniciar sesión';
+  document.getElementById('subtitulo').textContent = modo === 'crear' ? 'Crea tu cuenta con el rol que te corresponde' : 'Selecciona tu rol y accede al sistema';
+  const visible = el => {
+    const p = el.dataset.para;
+    if (p === 'crear') return modo === 'crear';
+    if (p === 'ingresar') return modo === 'ingresar';
+    if (p === 'aprendiz') return rol === 'Aprendiz';
+    if (p === 'otros') return rol !== 'Aprendiz';
+    return true;
+  };
+  document.querySelectorAll('[data-para]').forEach(el => el.hidden = !visible(el));
+  // Un aprendiz entra con documento + ficha (en "crear" pide todo).
+  const colores = { Aprendiz: 'var(--verde)', Instructor: 'var(--naranja)', Administrador: 'var(--verde700)' };
+  const btn = document.getElementById('btnEnviar');
+  btn.style.background = colores[rol];
+  btn.querySelector('span').textContent = modo === 'crear' ? `Crear cuenta de ${rol}` : `Ingresar como ${rol}`;
+  f.clave.autocomplete = modo === 'crear' ? 'new-password' : 'current-password';
+  // Administradores: el registro se cierra cuando ya existe uno.
+  const alerta = document.getElementById('alertaAdmin');
+  const bloqueado = modo === 'crear' && rol === 'Administrador' && hayAdmin;
+  alerta.hidden = !(rol === 'Administrador' && (bloqueado || !hayAdmin));
+  alerta.innerHTML = bloqueado
+    ? `<div class="alerta naranja">${icono('candado')}<div><b>Registro de administradores cerrado</b>Las cuentas de administrador las asigna otro administrador desde Gestión → Cuentas.</div></div>`
+    : modo === 'crear'
+      ? `<div class="alerta verde">${icono('estrella')}<div><b>Configuración inicial</b>Aún no hay administrador. Esta será la cuenta principal del sistema.</div></div>`
+      : `<div class="alerta azul">${icono('info')}<div>Todavía no hay administrador. Ve a «Crear cuenta» → Administrador para crearlo.</div></div>`;
+  f.querySelectorAll('.campo, #btnEnviar').forEach(el => { el.hidden = bloqueado || (el.dataset.para ? !visible(el) : false); });
+}
+
+document.getElementById('segModo').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { modo = b.dataset.modo; actualizar(); } });
+document.getElementById('roles').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { rol = b.dataset.rol; actualizar(); } });
+document.querySelectorAll('.tarjeta-acceso').forEach(t => t.addEventListener('click', () => { rol = t.dataset.rol; actualizar(); }));
+document.getElementById('segDoc').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  tipoDoc = b.dataset.doc; document.querySelectorAll('#segDoc button').forEach(x => x.classList.toggle('activo', x === b));
+});
+
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(f));
+  const btn = document.getElementById('btnEnviar'); btn.disabled = true;
+  try {
+    if (modo === 'ingresar') {
+      const identificador = rol === 'Aprendiz' ? v.documento : v.login;
+      await api('/api/login', { rol, identificador, ficha: v.ficha, clave: v.clave });
+      location.href = '/panel';
+    } else {
+      const r = await api('/api/crear', { rol, nombre: v.nombre, correo: v.correo, clave: v.clave, confirmacion: v.confirmacion,
+        ficha: v.ficha, tipo_doc: tipoDoc, documento: v.documento, login: v.login });
+      // Aprendices e instructores pasan directo al registro biométrico.
+      location.href = r.usuario.biometria_pendiente ? '/registro?nueva=1' : '/panel';
+    }
+  } catch (err) {
+    aviso('error', modo === 'crear' ? 'No se pudo crear la cuenta' : 'No se pudo iniciar sesión', err.message);
+  } finally { btn.disabled = false; }
+});
+
+document.getElementById('lnkOlvide').onclick = () => { document.getElementById('vistaAcceso').hidden = true; document.getElementById('vistaRecuperar').hidden = false; };
+document.getElementById('btnVolverLogin').onclick = () => { document.getElementById('vistaAcceso').hidden = false; document.getElementById('vistaRecuperar').hidden = true; };
+document.getElementById('formRecuperar').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    await api('/api/recuperar', Object.fromEntries(new FormData(e.target)));
+    aviso('exito', 'Contraseña actualizada', 'Ya puedes iniciar sesión con tu nueva contraseña.');
+    e.target.reset(); document.getElementById('btnVolverLogin').click();
+  } catch (err) { aviso('error', 'No se pudo cambiar la contraseña', err.message); }
+});
+
+api('/api/publico').then(p => {
+  hayAdmin = p.hay_admin;
+  document.getElementById('datoPrecio').textContent = `${pesos(p.precio)} por almuerzo`;
+  actualizar();
+}).catch(() => {});
+api('/api/yo').then(r => { if (r.usuario) location.href = '/panel'; }).catch(() => {});
+actualizar();
+</script>
+</body>
+</html>

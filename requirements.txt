@@ -1,0 +1,6 @@
+# En la Raspberry Pi: picamera2 se instala con apt (sudo apt install python3-picamera2)
+# y el entorno virtual se crea con: python3 -m venv --system-site-packages venv
+numpy
+opencv-python<5    # OpenCV 5 quitó CascadeClassifier (usado en test_camara.py)
+onnxruntime
+pillow
